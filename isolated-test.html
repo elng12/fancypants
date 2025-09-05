@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isolated Button Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional specific styles for this test page */
+        .status-box {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        .log-output {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <div class="container test-container">
+        <h1>🔍 Isolated Button Test</h1>
+        
+        <div class="status-box">
+            <strong>测试目的：</strong>在隔离环境中测试按钮点击功能
+            <br><strong>说明：</strong>这个页面只包含最小必要元素，排除其他脚本干扰
+        </div>
+
+        <!-- 游戏容器 - 完全复制原始结构 -->
+        <div class="game-container" id="gameContainer">
+            <div class="game-frame">
+                <div class="game-placeholder" id="game-placeholder">
+                    <div class="placeholder-content">
+                        <div class="game-icon">🎮</div>
+                        <h3>Fancy Pants Adventure</h3>
+                        <p>Click to start playing the legendary stick figure platformer</p>
+                        <button class="load-game-btn" id="load-game-btn">
+                            🚀 Play Game (Isolated Test)
+                        </button>
+                        <div class="game-info">
+                            <small>⚡ 测试版本 • 🔧 调试模式</small>
+                        </div>
+                    </div>
+                </div>
+                <div id="game-loading">
+                    <div class="loading-content">
+                        <div class="loading-spinner"></div>
+                        <h3>Loading Fancy Pants Adventure...</h3>
+                        <div class="loading-progress">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        <p class="loading-status" id="loading-status">Initializing game...</p>
+                    </div>
+                </div>
+                <iframe 
+                    id="game-iframe"
+                    width="100%"
+                    height="400"
+                    frameborder="0">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="status-box">
+            <h3>🔧 调试控制</h3>
+            <button class="test-button" onclick="clearLog()">清空日志</button>
+            <button class="test-button" onclick="testOriginalScript()">测试原始脚本</button>
+            <button class="test-button" onclick="location.reload()">重新加载</button>
+        </div>
+
+        <div class="status-box">
+            <h3>📋 测试日志</h3>
+            <div class="log-output" id="log-output">测试日志将显示在这里...</div>
+        </div>
+    </div>
+
+    <script>
+        let logMessages = [];
+        
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logMessage = `[${timestamp}] ${message}`;
+            logMessages.push(logMessage);
+            document.getElementById('log-output').textContent = logMessages.join('\n');
+            console.log(logMessage);
+        }
+        
+        function clearLog() {
+            logMessages = [];
+            document.getElementById('log-output').textContent = '日志已清空...';
+        }
+        
+        function testOriginalScript() {
+            log('🔧 测试原始脚本功能...');
+            if (typeof window.diagnoseFancyPants === 'function') {
+                log('✅ 原始脚本已加载，运行诊断...');
+                window.diagnoseFancyPants();
+            } else {
+                log('❌ 原始脚本未加载或diagnoseFancyPants函数不存在');
+            }
+        }
+        
+        // DOM Ready 事件
+        document.addEventListener('DOMContentLoaded', function() {
+            log('📄 DOM Content Loaded');
+            
+            // 检查关键元素
+            const elements = {
+                'gameContainer': document.getElementById('gameContainer'),
+                'load-game-btn': document.getElementById('load-game-btn'),
+                'game-placeholder': document.getElementById('game-placeholder'),
+                'game-loading': document.getElementById('game-loading'),
+                'game-iframe': document.getElementById('game-iframe')
+            };
+            
+            log('📋 检查DOM元素：');
+            for (const [name, element] of Object.entries(elements)) {
+                log(`  ${name}: ${element ? '✅ 存在' : '❌ 缺失'}`);
+            }
+            
+            // 为按钮添加点击事件
+            const btn = elements['load-game-btn'];
+            if (btn) {
+                log('🔧 为按钮添加点击事件监听器...');
+                btn.addEventListener('click', function(event) {
+                    log('🎯 按钮被点击！');
+                    log('🎮 开始游戏加载演示...');
+                    
+                    // 演示加载过程
+                    const placeholder = elements['game-placeholder'];
+                    const loading = elements['game-loading'];
+                    
+                    if (placeholder && loading) {
+                        placeholder.style.display = 'none';
+                        loading.style.display = 'block';
+                        log('📱 显示加载界面');
+                        
+                        setTimeout(() => {
+                            loading.style.display = 'none';
+                            placeholder.style.display = 'block';
+                            log('✅ 演示完成 - 按钮功能正常！');
+                            alert('🎉 成功！按钮点击事件正常工作！');
+                        }, 2000);
+                    }
+                });
+                log('✅ 事件监听器已添加');
+            } else {
+                log('❌ 未找到按钮元素！');
+            }
+        });
+        
+        log('🚀 脚本初始化完成');
+    </script>
+    
+    <!-- 包含原始脚本进行对比测试 -->
+    <script src="script.js"></script>
+</body>
+</html>

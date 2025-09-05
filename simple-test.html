@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Button Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container test-container">
+        <h1>🔍 Button Click Test</h1>
+        
+        <div class="diagnosis-results" id="status">测试状态：准备中...</div>
+        
+        <h3>1. 简单按钮测试</h3>
+        <button class="test-button" onclick="simpleTest()">简单点击测试</button>
+        
+        <h3>2. 使用相同ID的按钮</h3>
+        <button class="load-game-btn test-button" id="load-game-btn">🚀 Play Game (ID Test)</button>
+        
+        <h3>3. 游戏容器测试</h3>
+        <div id="gameContainer" class="test-game-container">
+            <div id="game-placeholder">
+                <p>游戏占位符区域</p>
+            </div>
+            <div id="game-loading">加载中...</div>
+            <iframe id="game-iframe"></iframe>
+        </div>
+        
+        <button class="test-button" onclick="runDiagnostics()">🔧 运行诊断</button>
+        <button class="test-button" onclick="location.reload()">🔄 重新加载页面</button>
+    </div>
+
+    <script>
+        let testResults = [];
+        
+        function updateStatus(message) {
+            const status = document.getElementById('status');
+            testResults.push(new Date().toLocaleTimeString() + ': ' + message);
+            status.textContent = testResults.join('\n');
+            console.log('📊', message);
+        }
+        
+        function simpleTest() {
+            updateStatus('✅ 简单按钮点击正常工作！');
+        }
+        
+        function runDiagnostics() {
+            updateStatus('🔍 开始运行诊断...');
+            
+            // 检查DOM元素
+            const elements = {
+                'gameContainer': document.getElementById('gameContainer'),
+                'load-game-btn': document.getElementById('load-game-btn'),
+                'game-placeholder': document.getElementById('game-placeholder'),
+                'game-loading': document.getElementById('game-loading'),
+                'game-iframe': document.getElementById('game-iframe')
+            };
+            
+            updateStatus('📋 DOM元素检查：');
+            for (const [name, element] of Object.entries(elements)) {
+                updateStatus(`  ${name}: ${element ? '✅ 存在' : '❌ 缺失'}`);
+            }
+            
+            // 检查事件监听器
+            const btn = document.getElementById('load-game-btn');
+            if (btn) {
+                updateStatus('🔧 为按钮添加测试事件监听器...');
+                btn.addEventListener('click', function() {
+                    updateStatus('🎯 load-game-btn 被点击了！');
+                });
+                updateStatus('✅ 事件监听器已添加');
+            }
+        }
+        
+        // 页面加载完成后自动运行诊断
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus('📄 页面DOM加载完成');
+            runDiagnostics();
+        });
+    </script>
+    
+    <!-- 包含原始脚本进行测试 -->
+    <script src="script.js"></script>
+</body>
+</html>

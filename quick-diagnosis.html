@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Diagnosis - Button Click Issue</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional specific styles for this test page */
+        .issue, .fix, .test {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 5px solid;
+        }
+        .issue { background: #ffe6e6; border-color: #ff6666; }
+        .fix { background: #e6f7ff; border-color: #1890ff; }
+        .test { background: #f6ffed; border-color: #52c41a; }
+    </style>
+</head>
+<body>
+<div class="container test-container">
+    <h1>🔍 快速诊断：按钮点击问题</h1>
+    
+    <div class="issue">
+        <h3>❌ 可能的问题原因：</h3>
+        <ol>
+            <li><strong>重复事件绑定冲突</strong> - 同一按钮被绑定多次</li>
+            <li><strong>IIFE作用域问题</strong> - 立即执行函数可能导致变量访问问题</li>
+            <li><strong>DOM元素未找到</strong> - ID不匹配或元素加载时机问题</li>
+            <li><strong>事件冒泡被阻止</strong> - 其他事件监听器阻止了事件传播</li>
+            <li><strong>CSS pointer-events</strong> - CSS样式阻止了点击事件</li>
+            <li><strong>JavaScript错误</strong> - 运行时错误导致脚本停止执行</li>
+        </ol>
+    </div>
+
+    <div class="test">
+        <h3>🧪 测试步骤：</h3>
+        <p>1. 首先测试最基本的按钮（不依赖原始脚本）</p>
+        <button class="test-button" onclick="alert('基础按钮工作正常！')">基础测试按钮</button>
+        
+        <p>2. 测试具有相同ID的按钮</p>
+        <button class="load-game-btn test-button" id="load-game-btn">🚀 相同ID按钮</button>
+        
+        <p>3. 检查控制台是否有错误</p>
+        <button class="test-button" onclick="checkConsoleErrors()">检查控制台错误</button>
+        
+        <p>4. 测试诊断函数</p>
+        <button class="test-button" onclick="testDiagnostics()">测试诊断功能</button>
+    </div>
+
+    <div class="fix">
+        <h3>🔧 即时修复建议：</h3>
+        <button class="test-button" onclick="applyQuickFix()">应用快速修复</button>
+        <button class="test-button" onclick="addDebugListener()">添加调试监听器</button>
+        <button class="test-button" onclick="checkElementsManually()">手动检查元素</button>
+    </div>
+
+    <div id="results" class="diagnosis-results"></div>
+</div>
+
+    <script>
+        function log(message) {
+            const results = document.getElementById('results');
+            const timestamp = new Date().toLocaleTimeString();
+            results.textContent += `[${timestamp}] ${message}\n`;
+            console.log(message);
+        }
+
+        function checkConsoleErrors() {
+            log('🔍 检查控制台错误...');
+            
+            // 捕获并显示JavaScript错误
+            window.addEventListener('error', function(e) {
+                log(`❌ JavaScript错误: ${e.message} at ${e.filename}:${e.lineno}`);
+            });
+            
+            log('✅ 错误监听器已设置');
+        }
+
+        function testDiagnostics() {
+            log('🔧 测试诊断功能...');
+            
+            if (typeof window.diagnoseFancyPants === 'function') {
+                log('✅ diagnoseFancyPants 函数存在');
+                try {
+                    window.diagnoseFancyPants();
+                    log('✅ 诊断函数执行成功');
+                } catch (error) {
+                    log(`❌ 诊断函数执行失败: ${error.message}`);
+                }
+            } else {
+                log('❌ diagnoseFancyPants 函数不存在');
+            }
+        }
+
+        function applyQuickFix() {
+            log('🔧 应用快速修复...');
+            
+            const btn = document.getElementById('load-game-btn');
+            if (btn) {
+                log('✅ 找到按钮元素');
+                
+                // 移除所有现有的事件监听器
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                log('🔄 已重置按钮（移除所有事件监听器）');
+                
+                // 添加新的事件监听器
+                newBtn.addEventListener('click', function() {
+                    log('🎯 快速修复：按钮被点击！');
+                    alert('🎉 快速修复成功！按钮现在可以点击了！');
+                });
+                log('✅ 已添加新的事件监听器');
+            } else {
+                log('❌ 未找到按钮元素');
+            }
+        }
+
+        function addDebugListener() {
+            log('🔧 添加调试监听器...');
+            
+            const btn = document.getElementById('load-game-btn');
+            if (btn) {
+                btn.addEventListener('click', function(event) {
+                    log(`🎯 调试监听器: 按钮被点击！`);
+                    log(`📊 事件详情: type=${event.type}, target=${event.target.tagName}`);
+                });
+                log('✅ 调试监听器已添加');
+            } else {
+                log('❌ 未找到按钮元素');
+            }
+        }
+
+        function checkElementsManually() {
+            log('🔍 手动检查元素...');
+            
+            const elements = [
+                'gameContainer',
+                'load-game-btn', 
+                'game-placeholder',
+                'game-loading',
+                'game-iframe'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                log(`  ${id}: ${element ? '✅ 存在' : '❌ 缺失'}`);
+                
+                if (element && id === 'load-game-btn') {
+                    log(`    按钮文本: "${element.textContent.trim()}"`);
+                    log(`    按钮样式: display=${getComputedStyle(element).display}`);
+                    log(`    pointer-events: ${getComputedStyle(element).pointerEvents}`);
+                }
+            });
+        }
+
+        // 页面加载时自动运行检查
+        document.addEventListener('DOMContentLoaded', function() {
+            log('📄 页面加载完成，开始诊断...');
+            checkConsoleErrors();
+            checkElementsManually();
+        });
+    </script>
+
+    <!-- 包含原始脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>

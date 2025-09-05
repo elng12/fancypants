@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Debug Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific styles for this page */
+        .debug-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin: 15px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container test-container">
+        <h1>🔧 Button Click Debug Test</h1>
+        
+        <div class="debug-box">
+            <strong>Test Steps:</strong><br>
+            1. Press F12 to open Developer Tools<br>
+            2. Click on "Console" tab<br>
+            3. Click the button below<br>
+            4. Look for debug messages in console
+        </div>
+
+        <div class="test-game-container" id="gameContainer">
+            <div id="game-placeholder">
+                <h3>🎮 Test Button</h3>
+                <button class="load-game-btn" id="load-game-btn">
+                    🚀 Click Me to Test
+                </button>
+            </div>
+            <div id="game-loading"></div>
+            <iframe id="game-iframe"></iframe>
+        </div>
+
+        <div class="debug-box">
+            <strong>Expected Console Output:</strong><br>
+            • 🔧 Caching DOM elements...<br>
+            • 📋 DOM Elements cached: ✅<br>
+            • 🔧 Binding load game button...<br>
+            • ✅ Load game button found<br>
+            • 🎮 Load game button clicked! (when clicked)<br>
+            • 🎮 loadGame() called! (when clicked)
+        </div>
+
+        <button class="test-button" onclick="window.diagnoseFancyPants()">
+            🔍 Run Full Diagnostics
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

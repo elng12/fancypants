@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Button Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 游戏按钮测试</h1>
+        
+        <div id="test-log" style="background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 8px; font-family: monospace; white-space: pre-line; max-height: 300px; overflow-y: auto;"></div>
+        
+        <h3>1. 测试游戏容器元素</h3>
+        <div id="gameContainer" class="game-container">
+            <div class="game-frame">
+                <div class="game-placeholder" id="game-placeholder">
+                    <div class="placeholder-content">
+                        <div class="game-icon">🎮</div>
+                        <h3>Fancy Pants Adventure</h3>
+                        <p>点击测试游戏加载</p>
+                        <button class="load-game-btn" onclick="testLoadGameFast()">
+                            🚀 测试游戏加载
+                        </button>
+                    </div>
+                </div>
+                <div id="game-loading" style="display: none;">
+                    <div class="loading-content">
+                        <div class="loading-spinner"></div>
+                        <h3>Loading Fancy Pants Adventure...</h3>
+                        <div class="loading-progress">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        <p class="loading-status" id="loading-status">Initializing game...</p>
+                    </div>
+                </div>
+                <iframe id="game-iframe" style="display: none; width: 100%; height: 600px; border: none; border-radius: 8px;" allowfullscreen></iframe>
+            </div>
+        </div>
+        
+        <h3>2. 直接函数测试</h3>
+        <button onclick="directTest()">直接测试按钮</button>
+        <button onclick="checkElements()">检查元素</button>
+        <button onclick="clearLog()">清空日志</button>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('test-log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.textContent += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function clearLog() {
+            document.getElementById('test-log').textContent = '';
+        }
+
+        function directTest() {
+            log('✅ 直接测试按钮工作正常！');
+        }
+
+        function checkElements() {
+            log('🔍 检查必需的DOM元素:');
+            
+            const elements = {
+                'gameContainer': document.getElementById('gameContainer'),
+                'game-placeholder': document.getElementById('game-placeholder'),
+                'game-loading': document.getElementById('game-loading'),
+                'game-iframe': document.getElementById('game-iframe'),
+                'progress-bar': document.getElementById('progress-bar'),
+                'loading-status': document.getElementById('loading-status')
+            };
+            
+            for (const [name, element] of Object.entries(elements)) {
+                log(`  ${name}: ${element ? '✅ 存在' : '❌ 缺失'}`);
+            }
+            
+            log('🔍 检查全局函数:');
+            log(`  loadGameFast: ${typeof window.loadGameFast !== 'undefined' ? '✅ 存在' : '❌ 缺失'}`);
+            log(`  isGameLoading: ${typeof window.isGameLoading !== 'undefined' ? window.isGameLoading : '❌ 缺失'}`);
+        }
+
+        function testLoadGameFast() {
+            log('🎮 尝试调用 loadGameFast()...');
+            
+            try {
+                if (typeof window.loadGameFast !== 'function') {
+                    log('❌ loadGameFast 函数未定义');
+                    return;
+                }
+                
+                log('✅ 找到 loadGameFast 函数，正在调用...');
+                window.loadGameFast();
+                log('✅ loadGameFast() 调用成功');
+            } catch (error) {
+                log('❌ loadGameFast() 调用失败: ' + error.message);
+                log('错误详情: ' + error.stack);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            log('📄 页面加载完成');
+            checkElements();
+        });
+    </script>
+    
+    <!-- 加载原始脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>

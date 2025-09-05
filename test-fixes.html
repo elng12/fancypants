@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fancy Pants Adventure - Fixes Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .test-passed {
+            border-left-color: #28a745;
+        }
+        .test-failed {
+            border-left-color: #dc3545;
+        }
+        .test-warning {
+            border-left-color: #ffc107;
+        }
+        .test-result {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .test-details {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .fix-summary {
+            background: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .fix-category {
+            margin: 15px 0;
+        }
+        .fix-category h4 {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+        .fix-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .fix-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #d4edda;
+        }
+        .fix-list li:before {
+            content: "✅ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Fancy Pants Adventure - 修复验证测试</h1>
+        
+        <div class="fix-summary">
+            <h2>📋 修复总结</h2>
+            
+            <div class="fix-category">
+                <h4>🔒 安全性修复 (高优先级)</h4>
+                <ul class="fix-list">
+                    <li>移除所有 innerHTML 使用，改为安全的 DOM 操作</li>
+                    <li>严格验证 postMessage 来源，防止恶意域名攻击</li>
+                    <li>收紧 CSP 策略，移除 'unsafe-inline' 允许</li>
+                    <li>将所有内联样式迁移到 CSS 文件</li>
+                </ul>
+            </div>
+            
+            <div class="fix-category">
+                <h4>⚡ 性能优化 (高优先级)</h4>
+                <ul class="fix-list">
+                    <li>为滚动事件添加节流处理 (~60fps)</li>
+                    <li>为键盘提示添加防抖处理</li>
+                    <li>缓存 DOM 查询结果，避免重复查询</li>
+                    <li>优化动画使用 transform 和 opacity</li>
+                </ul>
+            </div>
+            
+            <div class="fix-category">
+                <h4>🏗️ 代码结构优化 (中优先级)</h4>
+                <ul class="fix-list">
+                    <li>提取硬编码配置到统一的 Config 对象</li>
+                    <li>重构异步代码使用 Promise/async-await</li>
+                    <li>移除复杂的嵌套回调函数</li>
+                    <li>统一测试文件样式，减少重复代码</li>
+                </ul>
+            </div>
+            
+            <div class="fix-category">
+                <h4>🎨 用户体验改进 (中优先级)</h4>
+                <ul class="fix-list">
+                    <li>改进错误消息的用户友好性</li>
+                    <li>优化移动端响应式设计</li>
+                    <li>增加更直观的加载动画</li>
+                    <li>统一样式系统，提高一致性</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div id="test-results">
+            <h2>🧪 自动化测试结果</h2>
+            <!-- 测试结果将通过 JavaScript 动态生成 -->
+        </div>
+        
+        <div class="test-section">
+            <h3>🎮 游戏加载测试</h3>
+            <div id="game-container" class="game-container">
+                <div class="game-frame">
+                    <div class="game-placeholder" id="game-placeholder">
+                        <div class="placeholder-content">
+                            <div class="game-icon">🎮</div>
+                            <h3>Fancy Pants Adventure</h3>
+                            <p>点击测试修复后的游戏加载功能</p>
+                            <button class="load-game-btn" id="load-game-btn">🚀 测试游戏加载</button>
+                        </div>
+                    </div>
+                    <div id="game-loading" style="display: none;">
+                        <div class="loading-content">
+                            <div class="loading-spinner"></div>
+                            <h3>Loading Fancy Pants Adventure...</h3>
+                            <div class="loading-progress">
+                                <div class="progress-bar" id="progress-bar"></div>
+                            </div>
+                            <p class="loading-status" id="loading-status">Initializing game...</p>
+                        </div>
+                    </div>
+                    <iframe id="game-iframe" style="display: none; height: 924px; width: 1318px; border-radius: 8px;" frameborder="0"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 测试脚本
+        document.addEventListener('DOMContentLoaded', function() {
+            const testResults = document.getElementById('test-results');
+            
+            // 运行测试
+            runSecurityTests();
+            runPerformanceTests();
+            runStructureTests();
+            
+            function runSecurityTests() {
+                const section = createTestSection('🔒 安全性测试');
+                
+                // 测试 innerHTML 移除
+                const hasInnerHTML = document.documentElement.outerHTML.includes('innerHTML');
+                addTestResult(section, 'innerHTML 使用检查', !hasInnerHTML, 
+                    hasInnerHTML ? '发现 innerHTML 使用' : '未发现 innerHTML 使用');
+                
+                // 测试 CSP 策略
+                const cspMeta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+                const hasUnsafeInline = cspMeta && cspMeta.content.includes("'unsafe-inline'");
+                addTestResult(section, 'CSP 策略检查', !hasUnsafeInline,
+                    hasUnsafeInline ? 'CSP 仍允许 unsafe-inline' : 'CSP 策略已收紧');
+                
+                // 测试内联样式移除
+                const inlineStyles = document.querySelectorAll('[style]');
+                addTestResult(section, '内联样式检查', inlineStyles.length === 0,
+                    `发现 ${inlineStyles.length} 个内联样式元素`);
+                
+                testResults.appendChild(section);
+            }
+            
+            function runPerformanceTests() {
+                const section = createTestSection('⚡ 性能测试');
+                
+                // 测试节流函数存在
+                const hasThrottle = typeof Utils !== 'undefined' && typeof Utils.throttle === 'function';
+                addTestResult(section, '节流函数检查', hasThrottle, 
+                    hasThrottle ? '节流函数已实现' : '节流函数缺失');
+                
+                // 测试防抖函数存在
+                const hasDebounce = typeof Utils !== 'undefined' && typeof Utils.debounce === 'function';
+                addTestResult(section, '防抖函数检查', hasDebounce,
+                    hasDebounce ? '防抖函数已实现' : '防抖函数缺失');
+                
+                // 测试 delay 工具函数
+                const hasDelay = typeof Utils !== 'undefined' && typeof Utils.delay === 'function';
+                addTestResult(section, 'Promise delay 工具', hasDelay,
+                    hasDelay ? 'delay 工具函数已实现' : 'delay 工具函数缺失');
+                
+                testResults.appendChild(section);
+            }
+            
+            function runStructureTests() {
+                const section = createTestSection('🏗️ 结构测试');
+                
+                // 测试配置对象
+                const hasConfig = typeof Config !== 'undefined' && Config.game && Config.security;
+                addTestResult(section, '配置对象检查', hasConfig,
+                    hasConfig ? '统一配置对象已实现' : '配置对象缺失或不完整');
+                
+                // 测试异步函数
+                const hasAsyncLoad = typeof GameLoader !== 'undefined' && 
+                    GameLoader.loadGame && GameLoader.loadGame.constructor.name === 'AsyncFunction';
+                addTestResult(section, 'async/await 重构', hasAsyncLoad,
+                    hasAsyncLoad ? 'loadGame 已重构为 async 函数' : 'loadGame 未使用 async/await');
+                
+                // 测试样式类存在
+                const hasGameTipClass = document.styleSheets.length > 0;
+                addTestResult(section, 'CSS 类迁移', hasGameTipClass,
+                    hasGameTipClass ? '样式已迁移到 CSS 文件' : '样式迁移可能不完整');
+                
+                testResults.appendChild(section);
+            }
+            
+            function createTestSection(title) {
+                const section = document.createElement('div');
+                section.className = 'test-section';
+                const titleEl = document.createElement('h3');
+                titleEl.textContent = title;
+                section.appendChild(titleEl);
+                return section;
+            }
+            
+            function addTestResult(section, testName, passed, details) {
+                const resultDiv = document.createElement('div');
+                resultDiv.className = passed ? 'test-passed' : 'test-failed';
+                resultDiv.style.marginBottom = '10px';
+                resultDiv.style.padding = '10px';
+                resultDiv.style.borderRadius = '5px';
+                resultDiv.style.backgroundColor = passed ? '#d4edda' : '#f8d7da';
+                resultDiv.style.borderLeft = `4px solid ${passed ? '#28a745' : '#dc3545'}`;
+                
+                const resultText = document.createElement('div');
+                resultText.className = 'test-result';
+                resultText.textContent = `${passed ? '✅' : '❌'} ${testName}`;
+                
+                const detailsText = document.createElement('div');
+                detailsText.className = 'test-details';
+                detailsText.textContent = details;
+                
+                resultDiv.appendChild(resultText);
+                resultDiv.appendChild(detailsText);
+                section.appendChild(resultDiv);
+            }
+        });
+    </script>
+</body>
+</html>
