@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fancypantsadventure.com/sitemap.xml
+Sitemap: https://fancypants.online/sitemap.xml
