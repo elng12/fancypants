@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Play - Fancy Pants Adventure Online</title>
+  <meta name="description" content="Play Fancy Pants Adventure online for free on this fan site. Smooth gameplay powered by Ruffle emulator." />
+  <link rel="canonical" href="https://fancypants.online/play.html" />
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Play - Fancy Pants Adventure Online" />
+  <meta property="og:description" content="Play the legendary stick figure platformer online for free." />
+  <meta property="og:url" content="https://fancypants.online/play.html" />
+  <meta property="og:image" content="https://fancypants.online/logo.svg" />
+  <meta property="og:image:alt" content="Fancy Pants Adventure logo" />
+  <meta property="og:site_name" content="Fancy Pants Adventure Online" />
+  <meta property="og:locale" content="en_US" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Play - Fancy Pants Adventure Online" />
+  <meta name="twitter:description" content="Play the legendary stick figure platformer online for free." />
+  <meta name="twitter:image" content="https://fancypants.online/logo.svg" />
+  <meta name="twitter:image:alt" content="Fancy Pants Adventure logo" />
+  
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <img src="logo.svg" alt="Fancy Pants Adventure Logo" class="logo-image">
+          <h1 class="logo">Fancy Pants Adventure</h1>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="/">Home</a></li>
+          <li><a href="/play.html" aria-current="page">Play</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" style="padding: 30px 15px;">
+    <h2 style="margin-bottom: 16px;">Play Fancy Pants Adventure</h2>
+    <p style="color:#666; margin-bottom: 24px;">This page embeds the game directly. If loading fails, please refresh the page.</p>
+
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <div id="play-area" style="margin: 20px auto; border: 3px solid #ff6600; border-radius: 12px; background: #f8f9fa; min-height: 660px; max-width: 1000px; width: 100%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+      <div style="text-align: center; color: #666;">
+        <div style="font-size: 48px; margin-bottom: 15px;">🎮</div>
+        <h4>Loading Fancy Pants Adventure...</h4>
+        <p>Please wait, game is starting soon</p>
+        <div style="width: 200px; height: 4px; background: #eee; border-radius: 2px; margin: 20px auto; overflow: hidden;">
+          <div style="width: 100%; height: 100%; background: linear-gradient(90deg, #ff6600, #ff8800); animation: loading 2s infinite;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2025</span> Fancy Pants Adventure Online. Fan site, original game by Brad Borne.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    function loadGame() {
+      try {
+        if (!window.RufflePlayer) return;
+        const ruffle = window.RufflePlayer.newest();
+        if (!ruffle) return;
+        const player = ruffle.createPlayer();
+        player.style.width = "960px";
+        player.style.height = "640px";
+        player.style.borderRadius = "8px";
+        const wrap = document.getElementById("play-area");
+        wrap.innerHTML = "";
+        wrap.appendChild(player);
+        player.load("https://cache.armorgames.com/files/games/the-fancy-pants-adve-553.swf?v=1373587520");
+      } catch(e) { console.error(e); }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(loadGame, 1200));
+    } else {
+      setTimeout(loadGame, 1200);
+    }
+  </script>
+</body>
+</html>

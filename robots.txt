@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /*test*.html
+Disallow: /debug-*.html
+Disallow: /button-test.html
+Disallow: /isolated-test.html
+Disallow: /simple-test.html
+Disallow: /quick-diagnosis.html
 
 Sitemap: https://fancypants.online/sitemap.xml
